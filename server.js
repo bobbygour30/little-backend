@@ -1,4 +1,4 @@
-import "dotenv/config"; // 🔥 MUST BE FIRST
+import "dotenv/config";
 
 import express from "express";
 import mongoose from "mongoose";
@@ -13,11 +13,13 @@ app.use(express.json({ limit: "20mb" }));
 app.use(express.urlencoded({ limit: "20mb", extended: true }));
 app.use(cors());
 
-/* 🔍 TEMP DEBUG (REMOVE AFTER CONFIRMATION) */
-console.log("Cloudinary:", {
-  cloud: process.env.CLOUDINARY_CLOUD_NAME,
-  key: process.env.CLOUDINARY_API_KEY ? "OK" : "MISSING",
-  secret: process.env.CLOUDINARY_API_SECRET ? "OK" : "MISSING",
+/* ROOT + HEALTH */
+app.get("/", (req, res) => {
+  res.send("Little Canvas Backend is running 🚀");
+});
+
+app.get("/health", (req, res) => {
+  res.json({ status: "ok" });
 });
 
 app.use("/api/auth", authRoutes);
